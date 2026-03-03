@@ -1,0 +1,55 @@
+# MSAFNet Melanoma Nuclei Segmentation - Configuration
+# =====================================================
+# Multi-Scale Attention Fusion Network for melanoma histopathology nuclei segmentation
+
+project:
+  name: MSAFNet_Melanoma
+  description: "Advanced Melanoma Nuclei Segmentation - MSAFNet"
+  version: "1.0.0"
+  target_dice: 0.95
+
+# Training hyperparameters
+training:
+  seed: 42
+  epochs: 100
+  batch_size: 8
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  n_folds: 5
+  test_split: 0.1
+  patches_per_image: 4
+  patch_size: 256
+  augment: true
+
+# Optimization
+optimization:
+  optimizer: AdamW
+  scheduler: CosineAnnealingLR
+  eta_min: 0.0000001
+  grad_clip: 1.0
+  amp: true  # Mixed precision training
+
+# Loss weights
+loss:
+  weight_bce: 1.0
+  weight_dice: 2.0
+  weight_boundary: 1.5
+  weight_deep: 0.5
+
+# Data
+data:
+  num_workers: 2
+  pin_memory: false
+  image_extensions: [".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"]
+  annotation_extensions: [".json", ".geojson", ".xml", ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"]
+
+# Inference
+inference:
+  use_tta: true  # Test-time augmentation
+  early_stopping_patience: 30
+
+# Paths (override via command line or environment)
+paths:
+  images_dir: "data/images"
+  annotations_dir: "data/masks"
+  output_dir: "output/MSAFNet"

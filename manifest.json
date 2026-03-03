@@ -1,0 +1,55 @@
+{
+  "name": "MSAFNet_Melanoma",
+  "version": "1.0.0",
+  "description": "Advanced Melanoma Nuclei Segmentation using Multi-Scale Attention Fusion Network (MSAF-Net)",
+  "author": "",
+  "license": "MIT",
+  "created": "2026-03-03",
+  "keywords": [
+    "melanoma",
+    "nuclei",
+    "segmentation",
+    "MSAFNet",
+    "histopathology",
+    "deep-learning",
+    "pytorch"
+  ],
+  "target": {
+    "dice_score": ">= 0.95",
+    "framework": "PyTorch"
+  },
+  "features": [
+    "Multi-Scale Attention Fusion Network (MSAF-Net)",
+    "Boundary-Aware Training with Distance Transform",
+    "Deep Supervision at Multiple Scales",
+    "Test-Time Augmentation (TTA)",
+    "Advanced Data Augmentation",
+    "CBAM Attention Mechanisms",
+    "Residual Refinement Module"
+  ],
+  "nuclei_classes": [
+    "nuclei_tumor",
+    "nuclei_lymphocyte",
+    "nuclei_histiocyte",
+    "nuclei_stroma",
+    "nuclei_epithelium",
+    "nuclei_apoptosis",
+    "nuclei_endothelium",
+    "nuclei_melanophage",
+    "nuclei_plasma_cell",
+    "nuclei_neutrophil"
+  ],
+  "entry_points": {
+    "train": "train.py",
+    "config": "config/config.yaml"
+  },
+  "dependencies": [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "opencv-python>=4.8.0",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "scikit-image>=0.21.0",
+    "scikit-learn>=1.3.0"
+  ]
+}
